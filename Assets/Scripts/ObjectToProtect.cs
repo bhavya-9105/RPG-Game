@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ObjectToProtect : Entity
 {
+    [Header("Extra Details")]
+    [SerializeField] private Transform player;
     protected override void Update()
     {
         HandleFlip();
@@ -9,9 +11,9 @@ public class ObjectToProtect : Entity
 
     protected override void HandleFlip()
     {
-        if (rb.linearVelocity.x > 0 && facingRight == false)
+        if (player.transform.position.x > transform.position.x && facingRight == false)
             Flip();
-        else if (rb.linearVelocity.x < 0 && facingRight == true)
+        else if (player.transform.position.x < transform.position.x && facingRight == true)
             Flip();
     }
 }
