@@ -129,8 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 149808198}
   - component: {fileID: 149808196}
-  - component: {fileID: 149808200}
   - component: {fileID: 149808201}
+  - component: {fileID: 149808202}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -182,33 +182,6 @@ Transform:
   - {fileID: 1217294866}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &149808200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 149808195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07c05c693039acc45bf659cd4146cdec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  maxHealth: 10
-  currentHealth: 0
-  damageMaterial: {fileID: 2100000, guid: 40b3e94a0bcf4c3479e170de4e9a4ce0, type: 2}
-  damageFeedbackDuration: 0.1
-  attackRadius: 1
-  attackPoint: {fileID: 1217294866}
-  whatisTarget:
-    serializedVersion: 2
-    m_Bits: 128
-  moveSpeed: 3.5
-  jumpforce: 8
-  groundCheckDistance: 1.4
-  whatIsGround:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!70 &149808201
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -246,6 +219,33 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: -0.3}
   m_Size: {x: 0.9499693, y: 2.0727987}
   m_Direction: 0
+--- !u!114 &149808202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149808195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95a51a82e1f56064e9820f8a5b4c8915, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  maxHealth: 10
+  currentHealth: 0
+  damageMaterial: {fileID: 2100000, guid: 40b3e94a0bcf4c3479e170de4e9a4ce0, type: 2}
+  damageFeedbackDuration: 0.2
+  attackRadius: 1
+  attackPoint: {fileID: 1217294866}
+  whatisTarget:
+    serializedVersion: 2
+    m_Bits: 128
+  groundCheckDistance: 1.45
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
+  moveSpeed: 3.5
+  jumpforce: 8
 --- !u!1 &158887708
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,8 +347,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1022989851
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7928858964255100155, guid: bd7d22c5db9c17648a1cc28ef85f443a, type: 3}
@@ -1709,9 +1709,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1022989851
+  m_SortingLayer: -1
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 207533302, guid: 97dbd799141f9294cbd81ff4c48ca663, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1860,7 +1860,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1022989851
   m_SortingLayer: -1
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 80061663, guid: ed7595d30c6e0b34e957190003880d8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1930,12 +1930,11 @@ MonoBehaviour:
   whatisTarget:
     serializedVersion: 2
     m_Bits: 256
-  moveSpeed: 2
-  jumpforce: 8
   groundCheckDistance: 1.2
   whatIsGround:
     serializedVersion: 2
     m_Bits: 64
+  moveSpeed: 2
 --- !u!70 &1468297892
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -2196,7 +2195,7 @@ GameObject:
   - component: {fileID: 2019263126}
   - component: {fileID: 2019263125}
   - component: {fileID: 2019263128}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ObjectToProtect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2295,6 +2294,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b1c9d9deaee9b24a9a712fa564da6d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToProtect
+  maxHealth: 10
+  currentHealth: 0
+  damageMaterial: {fileID: 2100000, guid: 40b3e94a0bcf4c3479e170de4e9a4ce0, type: 2}
+  damageFeedbackDuration: 0.1
+  attackRadius: 0
+  attackPoint: {fileID: 0}
+  whatisTarget:
+    serializedVersion: 2
+    m_Bits: 0
+  groundCheckDistance: 0
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

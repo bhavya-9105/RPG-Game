@@ -13,7 +13,7 @@ public class Entity : MonoBehaviour
     [SerializeField] private int maxHealth = 1;
     [SerializeField] private int currentHealth;
     [SerializeField] private Material damageMaterial;
-    [SerializeField] private float damageFeedbackDuration =0.2f ;
+    [SerializeField] private float damageFeedbackDuration =.1f ;
     private Coroutine damageFeedbackCoroutine;
     
     
@@ -21,24 +21,19 @@ public class Entity : MonoBehaviour
     [SerializeField] protected float attackRadius;
     [SerializeField] protected Transform attackPoint;
     [SerializeField] protected LayerMask whatisTarget; 
-
-
-    [Header("Movement details")]
-    [SerializeField] protected float moveSpeed = 3.5f; // forces unity to edit a privattte varable 
-    // on the inspector window
-    [SerializeField] private float jumpforce = 8;
-    protected int facingDir = 1;
-    protected bool canMove = true;
-    protected bool facingRight = true;
-    private bool canJump = true;
-    private float XInput;
-
+    
+    
     [Header("Collision Details")]
     [SerializeField] private float groundCheckDistance;
     [SerializeField] private LayerMask whatIsGround;
-    private bool isGrounded;
+    protected bool isGrounded;
 
-    private void Awake()
+    // facing direction details
+    protected int facingDir = 1;
+    protected bool canMove = true;
+    protected bool facingRight = true;
+
+    protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
@@ -51,7 +46,6 @@ public class Entity : MonoBehaviour
     protected virtual void Update()
     {
         HandleCollision();
-        HandleInput();
         HandleMovement();
         HandleAnimator();
         HandleFlip();
@@ -77,9 +71,17 @@ public class Entity : MonoBehaviour
         PlayDamageFeedback();
 
         if (currentHealth <= 0)
-        {
             Die();
-        }
+    }
+    protected virtual void Die()
+    {
+        anim.enabled = false;
+        col.enabled = false;
+
+        rb.gravityScale = 12;
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 15);
+
+        Destroy(gameObject, 3);
     }
 
     private void PlayDamageFeedback()
@@ -101,19 +103,9 @@ public class Entity : MonoBehaviour
         sr.material = originalMat;
     }
 
-    protected virtual void Die()
-    {
-        anim.enabled = false;
-        col.enabled = false;
-
-        rb.gravityScale = 12;
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 15);
-    }
-
-    public void EnableMovementAndJump( bool enable)
+    public virtual void EnableMovement( bool enable)
     {
         canMove = enable;
-        canJump = enable;
     }
 
     protected void HandleAnimator()
@@ -123,16 +115,7 @@ public class Entity : MonoBehaviour
         anim.SetBool("isGrounded", isGrounded);
     }
 
-    private void HandleInput()
-    {
-        XInput = Input.GetAxis("Horizontal");
-
-        if (Input.GetKey(KeyCode.Space))
-            TryToJump();
-
-        if (Input.GetKeyDown(KeyCode.Mouse0))
-            HandleAttack();
-    }
+   
 
     protected virtual void HandleAttack()
     {
@@ -140,22 +123,11 @@ public class Entity : MonoBehaviour
             anim.SetTrigger("attack");
     }
 
-    private void TryToJump()
-    {
-        if (isGrounded && canJump)
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpforce);
-    }
+    
 
     protected virtual void HandleMovement()
     {
-        if(canMove)
-            rb.linearVelocity = new Vector2(XInput * moveSpeed, rb.linearVelocity.y);
-        else
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
-
-
-
     protected virtual void HandleCollision()
     {
         isGrounded = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, whatIsGround);

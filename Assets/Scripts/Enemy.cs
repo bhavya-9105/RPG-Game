@@ -2,13 +2,14 @@ using UnityEngine;
 
 public class Enemy : Entity
 {
+    [Header("Movement details")]
+    [SerializeField] protected float moveSpeed = 3.5f; // forces unity to edit a privattte varable 
+    // on the inspector window
     private bool playerDetected;
     protected override void Update()
     {
-        HandleAnimator();
-        HandleCollision();
-        HandleMovement();
-        HandleFlip();
+        base.Update();
+        
         HandleAttack();
     }
 
